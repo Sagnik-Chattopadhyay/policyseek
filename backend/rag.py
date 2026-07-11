@@ -1,6 +1,53 @@
 import os
 from qdrant_client.http import models
-from mistralai import Mistral
+
+try:
+    from mistralai import Mistral
+    has_new_sdk = True
+except ImportError:
+    has_new_sdk = False
+    try:
+        from mistralai.client import MistralClient
+        from mistralai.models.chat_completion import ChatMessage
+    except ImportError:
+        pass
+
+class MistralAdapter:
+    def __init__(self, api_key):
+        self.api_key = api_key
+        if has_new_sdk:
+            self.client = Mistral(api_key=api_key)
+        else:
+            self.client = MistralClient(api_key=api_key)
+            
+    @property
+    def embeddings(self):
+        class EmbeddingsAdapter:
+            def __init__(self, parent):
+                self.parent = parent
+            def create(self, model, inputs, **kwargs):
+                if has_new_sdk:
+                    return self.parent.client.embeddings.create(model=model, inputs=inputs, **kwargs)
+                else:
+                    return self.parent.client.embeddings(model=model, input=inputs, **kwargs)
+        return EmbeddingsAdapter(self)
+
+    @property
+    def chat(self):
+        class ChatAdapter:
+            def __init__(self, parent):
+                self.parent = parent
+            def complete(self, model, messages, **kwargs):
+                if has_new_sdk:
+                    return self.parent.client.chat.complete(model=model, messages=messages, **kwargs)
+                else:
+                    old_messages = [
+                        ChatMessage(role=msg["role"], content=msg["content"])
+                        for msg in messages
+                    ]
+                    return self.parent.client.chat(model=model, messages=old_messages, **kwargs)
+        return ChatAdapter(self)
+
 from dotenv import load_dotenv
 
 # Load env variables
@@ -10,7 +57,7 @@ load_dotenv()
 mistral_api_key = os.environ.get("MISTRAL_API_KEY")
 try:
     if mistral_api_key:
-        mistral_client = Mistral(api_key=mistral_api_key)
+        mistral_client = MistralAdapter(api_key=mistral_api_key)
     else:
         mistral_client = None
 except Exception as e:

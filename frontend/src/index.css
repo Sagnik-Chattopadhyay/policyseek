@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --color-surface-tint: #0f62fe;
+  --color-inverse-surface: #393939;
+  --color-surface: #ffffff;
+  --color-on-tertiary-fixed: #022d0d;
+  --color-error: #da1e28;
+  --color-on-error: #ffffff;
+  --color-on-surface: #161616;
+  --color-inverse-on-surface: #f4f4f4;
+  --color-surface-container-highest: #c6c6c6;
+  --color-primary: #0f62fe;
+  --color-on-error-container: #750e13;
+  --color-surface-container-low: #f4f4f4;
+  --color-surface-bright: #ffffff;
+  --color-on-secondary-container: #525252;
+  --color-inverse-primary: #78a9ff;
+  --color-tertiary-fixed: #a7f0ba;
+  --color-tertiary-fixed-dim: #42be65;
+  --color-tertiary-container: #a7f0ba;
+  --color-on-primary-fixed: #001d6c;
+  --color-tertiary: #198038;
+  --color-surface-container-high: #e0e0e0;
+  --color-secondary-fixed: #e0e0e0;
+  --color-secondary-container: #e0e0e0;
+  --color-on-primary-container: #161616;
+  --color-secondary-fixed-dim: #c6c6c6;
+  --color-on-secondary-fixed-variant: #525252;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-tertiary-fixed-variant: #044317;
+  --color-on-primary: #ffffff;
+  --color-on-tertiary-container: #044317;
+  --color-on-primary-fixed-variant: #0043ce;
+  --color-outline: #8d8d8d;
+  --color-on-surface-variant: #525252;
+  --color-surface-container: #f4f4f4;
+  --color-outline-variant: #e0e0e0;
+  --color-primary-fixed-dim: #78a9ff;
+  --color-surface-variant: #f4f4f4;
+  --color-secondary: #6f6f6f;
+  --color-primary-container: #d0e2ff;
+  --color-on-tertiary: #ffffff;
+  --color-on-background: #161616;
+  --color-on-secondary-fixed: #161616;
+  --color-background: #ffffff;
+  --color-error-container: #fff1f1;
+  --color-on-secondary: #ffffff;
+  --color-primary-fixed: #d0e2ff;
+  --color-surface-dim: #e0e0e0;
+}
+
+.dark {
+  --color-background: #161616;
+  --color-surface: #161616;
+  --color-on-surface: #f4f4f4;
+  --color-surface-container-low: #262626;
+  --color-surface-container: #262626;
+  --color-surface-container-high: #393939;
+  --color-surface-container-highest: #525252;
+  --color-surface-container-lowest: #121212;
+  --color-outline-variant: #393939;
+  --color-surface-dim: #121212;
+  --color-surface-bright: #262626;
+  --color-on-surface-variant: #a8a8a8;
+  --color-outline: #525252;
+}
+
+@theme {
+  --color-surface-tint: var(--color-surface-tint);
+  --color-inverse-surface: var(--color-inverse-surface);
+  --color-surface: var(--color-surface);
+  --color-on-tertiary-fixed: var(--color-on-tertiary-fixed);
+  --color-error: var(--color-error);
+  --color-on-error: var(--color-on-error);
+  --color-on-surface: var(--color-on-surface);
+  --color-inverse-on-surface: var(--color-inverse-on-surface);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-primary: var(--color-primary);
+  --color-on-error-container: var(--color-on-error-container);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-bright: var(--color-surface-bright);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+  --color-inverse-primary: var(--color-inverse-primary);
+  --color-tertiary-fixed: var(--color-tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--color-tertiary-fixed-dim);
+  --color-tertiary-container: var(--color-tertiary-container);
+  --color-on-primary-fixed: var(--color-on-primary-fixed);
+  --color-tertiary: var(--color-tertiary);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-secondary-fixed: var(--color-secondary-fixed);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+  --color-secondary-fixed-dim: var(--color-secondary-fixed-dim);
+  --color-on-secondary-fixed-variant: var(--color-on-secondary-fixed-variant);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+  --color-on-tertiary-fixed-variant: var(--color-on-tertiary-fixed-variant);
+  --color-on-primary: var(--color-on-primary);
+  --color-on-tertiary-container: var(--color-on-tertiary-container);
+  --color-on-primary-fixed-variant: var(--color-on-primary-fixed-variant);
+  --color-outline: var(--color-outline);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-surface-container: var(--color-surface-container);
+  --color-outline-variant: var(--color-outline-variant);
+  --color-primary-fixed-dim: var(--color-primary-fixed-dim);
+  --color-surface-variant: var(--color-surface-variant);
+  --color-secondary: var(--color-secondary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-tertiary: var(--color-on-tertiary);
+  --color-on-background: var(--color-on-background);
+  --color-on-secondary-fixed: var(--color-on-secondary-fixed);
+  --color-background: var(--color-background);
+  --color-error-container: var(--color-error-container);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-primary-fixed: var(--color-primary-fixed);
+  --color-surface-dim: var(--color-surface-dim);
+
+  --border-radius: 0rem;
+  --border-radius-lg: 0rem;
+  --border-radius-xl: 0rem;
+  --border-radius-full: 0.75rem;
+
+  --font-headline: "IBM Plex Sans", sans-serif;
+  --font-display: "IBM Plex Sans", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-label: "IBM Plex Sans", sans-serif;
+
+  --font-size-32px: 32px;
+}
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Custom scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f4f4f4;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #8d8d8d;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* Citation hover and formatting styles */
+.citation {
+  color: #0f62fe;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.75rem;
+  vertical-align: super;
+  margin-left: 2px;
+}
+.citation:hover {
+  text-decoration: underline;
+}
+
+.citation-highlight {
+  background-color: #d0e2ff;
+  border-bottom: 2px solid #0f62fe;
+}
+
+/* Table styling fixes */
+th, td {
+  border-color: #e0e0e0;
+}

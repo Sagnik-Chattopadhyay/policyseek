@@ -1,0 +1,22 @@
+# Virtual environment
+venv/
+.venv/
+
+# Environment files (contains API keys)
+.env
+.env*.local
+
+# Node dependencies
+node_modules/
+npm-debug.log*
+
+# Production build output
+frontend/dist/
+
+# Local Vector Database
+qdrant_db/
+
+# Python caching
+__pycache__/
+*.pyc
+.pytest_cache/
